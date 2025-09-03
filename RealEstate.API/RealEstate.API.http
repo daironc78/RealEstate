@@ -1,0 +1,98 @@
+@RealEstate_API_HostAddress = http://localhost:5210
+@jwtToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJleHAiOjE3NTY5MjIxMTMsImlzcyI6IlJlYWxFc3RhdGVJc3N1ZXIifQ.E7Zuf36WJQP6XzXIva5byVNQTPk3rBHNDZ2loBmliyA
+
+### Autenticación (Login)
+POST {{RealEstate_API_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "password"
+}
+
+###
+
+### Crear propiedad (requiere JWT)
+POST {{RealEstate_API_HostAddress}}/api/property
+Content-Type: application/json
+Authorization: Bearer {{jwtToken}}
+
+{
+  "name": "Casa en Miami",
+  "address": "123 Ocean Drive",
+  "price": 500000,
+  "codeInternal": "MIAMI123",
+  "year": 2022,
+  "idOwner": 4
+}
+
+###
+
+### Listar propiedades (requiere JWT)
+GET {{RealEstate_API_HostAddress}}/api/property
+Accept: application/json
+Authorization: Bearer {{jwtToken}}
+
+###
+
+### Obtener propiedad por Id (requiere JWT)
+GET {{RealEstate_API_HostAddress}}/api/property/2
+Accept: application/json
+Authorization: Bearer {{jwtToken}}
+
+###
+
+### Cambiar precio de propiedad (requiere JWT)
+PATCH {{RealEstate_API_HostAddress}}/api/property/5/price
+Content-Type: application/json
+Authorization: Bearer {{jwtToken}}
+
+{
+  "newPrice": 550000
+}
+
+###
+
+### Agregar imagen a propiedad (requiere JWT)
+POST {{RealEstate_API_HostAddress}}/api/property/1/images
+Content-Type: application/json
+Authorization: Bearer {{jwtToken}}
+
+{
+  "file": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/wIAAgMBApUAAAAASUVORK5CYII=",
+  "enabled": true
+}
+
+###
+
+### Actualizar propiedad (requiere JWT)
+PUT {{RealEstate_API_HostAddress}}/api/property/1
+Content-Type: application/json
+Authorization: Bearer {{jwtToken}}
+
+{
+  "name": "Casa en Miami actualizada",
+  "address": "123 Ocean Drive",
+  "price": 600000,
+  "codeInternal": "MIAMI123",
+  "year": 2023,
+  "idOwner": 1
+}
+
+###
+
+### Listar propiedades por ciudad (requiere JWT)
+GET {{RealEstate_API_HostAddress}}/api/property?City=Miami
+Authorization: Bearer {{jwtToken}}
+
+###
+
+GET {{RealEstate_API_HostAddress}}/api/property?MinPrice=100000&MaxPrice=500000
+Authorization: Bearer {{jwtToken}}
+
+###
+
+GET {{RealEstate_API_HostAddress}}/api/property?Year=2020
+Authorization: Bearer {{jwtToken}}
+
+###
